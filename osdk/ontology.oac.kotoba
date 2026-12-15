@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1219
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.businessadminpracticeisco1219.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1219")
+  (:iri-base "https://itonami.cloud/ns/business-admin-practice-isco-1219#")
+
+  (class :business-admin-practice-isco-1219/PracticeEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/engagementId)
+    (:required [:business-admin-practice-isco-1219/engagementId :business-admin-practice-isco-1219/engagedEntityName :business-admin-practice-isco-1219/serviceScope :business-admin-practice-isco-1219/startTimestamp :business-admin-practice-isco-1219/endTimestamp :business-admin-practice-isco-1219/isActive :business-admin-practice-isco-1219/monthlyFeeAmount])
+    (:invariant "Every action with gateLevel 'high' or 'safety-critical' must have a corresponding GovernorGate with requiresApproval=true and a recorded app")
+    (:meaning "Enforces that no high-risk or safety-critical action executes without an explicit governor approval recorded in the audit ledger."))
+
+  (class :business-admin-practice-isco-1219/DocumentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/documentId)
+    (:required [:business-admin-practice-isco-1219/documentId :business-admin-practice-isco-1219/documentCategory :business-admin-practice-isco-1219/scanTimestamp :business-admin-practice-isco-1219/fileLocation :business-admin-practice-isco-1219/complianceStatus :business-admin-practice-isco-1219/isDigitized :business-admin-practice-isco-1219/engagementId :business-admin-practice-isco-1219/assignmentId])
+    (:invariant "A RobotTaskAssignment with isCompleted=true must have a non-null completedTimestamp and a performanceScore greater than zero.")
+    (:meaning "Ensures that robot task assignments are tracked end-to-end with timestamps and that no task is marked complete without a performance score."))
+
+  (class :business-admin-practice-isco-1219/ComplianceChecklist
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/checklistId)
+    (:required [:business-admin-practice-isco-1219/checklistId :business-admin-practice-isco-1219/checklistName :business-admin-practice-isco-1219/totalItems :business-admin-practice-isco-1219/completedItems :business-admin-practice-isco-1219/lastWalkthroughTimestamp :business-admin-practice-isco-1219/isFullyVerified :business-admin-practice-isco-1219/engagementId])
+    (:invariant "A PracticeEngagement with isActive=false must have a non-null endTimestamp, and endTimestamp must be after startTimestamp.")
+    (:meaning "Manages the lifecycle of a practice engagement ensuring proper state transitions from active to concluded."))
+
+  (class :business-admin-practice-isco-1219/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/gateId)
+    (:required [:business-admin-practice-isco-1219/gateId :business-admin-practice-isco-1219/gateLevel :business-admin-practice-isco-1219/requiresApproval :business-admin-practice-isco-1219/lastEvaluatedTimestamp :business-admin-practice-isco-1219/approvalDecision :business-admin-practice-isco-1219/gateEnabled])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must not have any subsequent modifications to its eventTimestamp, eventType, or governorDecision f")
+    (:meaning "Guarantees that once an audit ledger entry is sealed, it cannot be altered, preserving the accountability chain."))
+
+  (class :business-admin-practice-isco-1219/RobotTaskAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/assignmentId)
+    (:required [:business-admin-practice-isco-1219/assignmentId :business-admin-practice-isco-1219/robotIdentifier :business-admin-practice-isco-1219/taskType :business-admin-practice-isco-1219/assignedTimestamp :business-admin-practice-isco-1219/completedTimestamp :business-admin-practice-isco-1219/isCompleted :business-admin-practice-isco-1219/performanceScore])
+    (:invariant "A ComplianceChecklist with isFullyVerified=true must have completedItems equal to totalItems.")
+    (:meaning "Validates that a compliance checklist is only marked as fully verified when all items have been completed."))
+
+  (class :business-admin-practice-isco-1219/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:business-admin-practice-isco-1219/DomainGovernedArtifact])
+    (:primary-key :business-admin-practice-isco-1219/ledgerEntryId)
+    (:required [:business-admin-practice-isco-1219/ledgerEntryId :business-admin-practice-isco-1219/eventTimestamp :business-admin-practice-isco-1219/eventType :business-admin-practice-isco-1219/actorIdentifier :business-admin-practice-isco-1219/governorDecision :business-admin-practice-isco-1219/isImmutable :business-admin-practice-isco-1219/gateId :business-admin-practice-isco-1219/checklistId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the audit ledger recording governance decisions, robot actions, and compliance events for accountability and traceability."))
+
+  (relation :business-admin-practice-isco-1219/engagementDocumentRecords
+    (:from :business-admin-practice-isco-1219/PracticeEngagement)
+    (:to :business-admin-practice-isco-1219/DocumentRecord)
+    (:foreign-key :business-admin-practice-isco-1219/engagementId))
+
+  (relation :business-admin-practice-isco-1219/engagementComplianceChecklists
+    (:from :business-admin-practice-isco-1219/PracticeEngagement)
+    (:to :business-admin-practice-isco-1219/ComplianceChecklist)
+    (:foreign-key :business-admin-practice-isco-1219/engagementId))
+
+  (relation :business-admin-practice-isco-1219/robotTaskAssignments
+    (:from :business-admin-practice-isco-1219/RobotTaskAssignment)
+    (:to :business-admin-practice-isco-1219/DocumentRecord)
+    (:foreign-key :business-admin-practice-isco-1219/assignmentId))
+
+  (relation :business-admin-practice-isco-1219/governorGateAuditEntries
+    (:from :business-admin-practice-isco-1219/GovernorGate)
+    (:to :business-admin-practice-isco-1219/AuditLedgerEntry)
+    (:foreign-key :business-admin-practice-isco-1219/gateId))
+
+  (relation :business-admin-practice-isco-1219/complianceChecklistAuditEntries
+    (:from :business-admin-practice-isco-1219/ComplianceChecklist)
+    (:to :business-admin-practice-isco-1219/AuditLedgerEntry)
+    (:foreign-key :business-admin-practice-isco-1219/checklistId))
+
+  (action :business-admin-practice-isco-1219/initiate-engagement
+    (:target :business-admin-practice-isco-1219/PracticeEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new practice engagement record for a small-business entity, establishing the service scope and governance boundaries."))
+
+  (action :business-admin-practice-isco-1219/submit-compliance-walkthrough
+    (:target :business-admin-practice-isco-1219/ComplianceChecklist)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the completion of a robot-performed compliance walkthrough against a checklist, updating verification status and item counts."))
+
+  (action :business-admin-practice-isco-1219/approve-governor-gate
+    (:target :business-admin-practice-isco-1219/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human approval decision on a governor gate for a high-risk or safety-critical proposed action."))
+
+  (action :business-admin-practice-isco-1219/assign-robot-task
+    (:target :business-admin-practice-isco-1219/RobotTaskAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a document-handling robot to a specific task within an engagement, such as record scanning or filing."))
+
+  (action :business-admin-practice-isco-1219/seal-audit-ledger-entry
+    (:target :business-admin-practice-isco-1219/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification and ensuring accountability."))
+
+)
