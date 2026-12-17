@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace assignRobotTask {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedTimestamp: {
-      displayName: 'AssignedTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    assignmentId: {
-      displayName: 'AssignmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    completedTimestamp: {
-      displayName: 'CompletedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,28 +59,34 @@ export namespace assignRobotTask {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    performanceScore: {
-      displayName: 'PerformanceScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    robotIdentifier: {
-      displayName: 'RobotIdentifier';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    taskType: {
-      displayName: 'TaskType';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +104,16 @@ export namespace assignRobotTask {
   };
 
   /**
-   * Assigns a document-handling robot to a specific task within an engagement, such as record scanning or filing.
+   * Deterministically register a ISCO-1219 concept node from the official codebook.
    */
   export interface Params {
-    readonly assignedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly assignmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly completedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace assignRobotTask {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly performanceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotIdentifier: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly taskType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace assignRobotTask {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a document-handling robot to a specific task within an engagement, such as record scanning or filing.
+     * Deterministically register a ISCO-1219 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: assignRobotTask.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<assignRobotTask.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assigns a document-handling robot to a specific task within an engagement, such as record scanning or filing.
+ * Deterministically register a ISCO-1219 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} assignedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} assignmentId
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"double">} [performanceScore]
- * @param {ActionParam.PrimitiveType<"string">} robotIdentifier
- * @param {ActionParam.PrimitiveType<"string">} taskType
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface assignRobotTask extends ActionDefinition<assignRobotTask.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'assignRobotTask';
-    description: 'Assigns a document-handling robot to a specific task within an engagement, such as record scanning or filing.';
-    displayName: 'Assign Robot Task';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-1219 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      RobotTaskAssignment: {
+      Isco1219ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: assignRobotTask.ParamsDefinition;
-    rid: 'ri.action.assign-robot-task';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'assign-robot-task';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: assignRobotTask.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'assignRobotTask';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'assign-robot-task';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const assignRobotTask: assignRobotTask = {
-  apiName: 'assignRobotTask',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'assign-robot-task',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PracticeEngagement } from './PracticeEngagement.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco1219ConceptNode } from './Isco1219ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceChecklist {
+export namespace Isco1219CrosswalkEdge {
   export type PropertyKeys =
-    | 'checklistId'
-    | 'checklistName'
-    | 'completedItems'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'engagementId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFullyVerified'
-    | 'lastWalkthroughTimestamp'
-    | 'totalItems'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly engagement: $SingleLinkAccessor<PracticeEngagement>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1219ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checklistName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedItems'
-     */
-    readonly completedItems: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace ComplianceChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EngagementId'
+     *   display name: 'EgressPermitted'
      */
-    readonly engagementId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace ComplianceChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'IsFullyVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isFullyVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastWalkthroughTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastWalkthroughTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalItems'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalItems: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ComplianceChecklist {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceChecklist, ComplianceChecklist.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1219CrosswalkEdge, Isco1219CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceChecklist.Props = keyof ComplianceChecklist.Props,
-  > = $Osdk.Instance<ComplianceChecklist, OPTIONS, K>;
+    K extends keyof Isco1219CrosswalkEdge.Props = keyof Isco1219CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1219CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceChecklist.Props = keyof ComplianceChecklist.Props,
+    K extends keyof Isco1219CrosswalkEdge.Props = keyof Isco1219CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceChecklist extends $ObjectTypeDefinition {
+export interface Isco1219CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceChecklist';
-  primaryKeyApiName: 'checklistId';
+  apiName: 'Isco1219CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceChecklist.ObjectSet;
-    props: ComplianceChecklist.Props;
-    linksType: ComplianceChecklist.Links;
-    strictProps: ComplianceChecklist.StrictProps;
-    requiredProps: 'checklistId';
-    apiName: 'ComplianceChecklist';
-    description: 'A structured checklist of regulatory and administrative compliance items that the robot walks through during each engagement cycle.';
-    displayName: 'Compliance Checklist';
+    objectSet: Isco1219CrosswalkEdge.ObjectSet;
+    props: Isco1219CrosswalkEdge.Props;
+    linksType: Isco1219CrosswalkEdge.Links;
+    strictProps: Isco1219CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1219CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1219 concepts to external registries.';
+    displayName: 'ISCO-1219 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface ComplianceChecklist extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      engagement: $ObjectMetadata.Link<PracticeEngagement, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco1219ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checklistId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistId'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistName'
+       *   display name: 'ConceptNodeId'
        */
-      checklistName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedItems'
-       */
-      completedItems: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface ComplianceChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EngagementId'
+       *   display name: 'EgressPermitted'
        */
-      engagementId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface ComplianceChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFullyVerified'
+       *   display name: 'MappingRelation'
        */
-      isFullyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastWalkthroughTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastWalkthroughTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalItems'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalItems: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ComplianceChecklist extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceChecklist';
+    rid: 'ri.Isco1219CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'checklistId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceChecklist = {
+export const Isco1219CrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceChecklist',
+  apiName: 'Isco1219CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checklistId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceChecklist',
+    rid: 'ri.Isco1219CrosswalkEdge',
   },
-} satisfies ComplianceChecklist & { internalDoNotUseMetadata: { rid: string } } as ComplianceChecklist;
+} satisfies Isco1219CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1219CrosswalkEdge;
